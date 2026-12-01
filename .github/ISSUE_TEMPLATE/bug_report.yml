@@ -8,11 +8,11 @@ body:
         Thanks for taking the time to report this!
 
         **Privacy first:** issues here are public. Please don't attach photos of your
-        belongings, backup (`.stash`) files or passwords, and leave out place names you'd
+        belongings, backup (`.wain`) files or passwords, and leave out place names you'd
         rather not share. Screenshots are welcome if nothing private is visible.
 
         Found a security problem? Please don't file it here: use
-        [private reporting](https://github.com/foxsoft2005/stash/security/advisories/new) instead.
+        [private reporting](https://github.com/amrokhal/hattayta/security/advisories/new) instead.
 
   - type: input
     id: version
