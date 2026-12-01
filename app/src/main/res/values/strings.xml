@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English (default). Every user-visible text lives here; translations are in
+    values-<lang>/strings.xml and must have exactly the same names (lint fails
+    the build on a missing translation). Plurals: English needs one/other;
+    other languages may need more forms (Russian: one/few/many/other).
+-->
+<resources>
+    <string name="app_name" translatable="false">ختيتها وين</string>
+
+    <!-- Launcher long-press shortcut -->
+    <string name="shortcut_capture_short">Stash it</string>
+    <string name="shortcut_capture_long">Stash something</string>
+
+    <!-- Shared -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_back">Back</string>
+
+    <!-- Home -->
+    <string name="home_capture">Stash it</string>
+    <string name="home_search_placeholder">Where\'s my…?</string>
+    <string name="home_clear_search">Clear search</string>
+    <string name="home_filter_all">All %1$d</string>
+    <string name="home_filter_lent">Lent out %1$d</string>
+    <string name="home_no_match_title">Nothing matches “%1$s”</string>
+    <string name="home_no_match_body">Maybe it hasn\'t been stashed yet.</string>
+    <string name="home_lent_to">Lent to %1$s</string>
+    <string name="home_last_stored_in">Last stored in: %1$s</string>
+    <string name="home_empty_title">Nothing stashed yet</string>
+    <string name="home_empty_body">Snap a photo when you put something away. Months later, just ask “where\'s my passport?”</string>
+
+    <!-- Sorting the grid -->
+    <string name="sort_title">Sort</string>
+    <string name="sort_updated">Recently changed</string>
+    <string name="sort_added">Recently added</string>
+    <string name="sort_name">Name (A–Z)</string>
+    <string name="sort_place">Place (A–Z)</string>
+
+    <!-- Places: browse by where things are -->
+    <string name="places_title">Places</string>
+    <plurals name="places_count">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <string name="places_empty_title">No places yet</string>
+    <string name="places_empty_body">Places show up here once you stash something.</string>
+    <string name="places_filter_clear">Show all places</string>
+    <string name="home_place_empty">Nothing is stored here any more.</string>
+    <string name="places_rename_cd">Rename “%1$s”</string>
+    <string name="places_rename_title">Rename place</string>
+    <string name="places_rename_action">Rename</string>
+    <string name="places_renamed">Renamed to “%1$s”</string>
+    <plurals name="places_merge_hint">
+        <item quantity="one">This joins “%2$s”, which already has %1$d item.</item>
+        <item quantity="other">This joins “%2$s”, which already has %1$d items.</item>
+    </plurals>
+
+    <!-- "Still there?" check-ins -->
+    <plurals name="checkin_card_title">
+        <item quantity="one">%d item not checked for a year</item>
+        <item quantity="other">%d items not checked for a year</item>
+    </plurals>
+    <string name="checkin_card_body">Are they still where Wain Hattayta says? A quick check keeps the answers right.</string>
+    <string name="checkin_review">Review</string>
+    <string name="checkin_title">Still there?</string>
+    <string name="checkin_progress">%1$d of %2$d</string>
+    <plurals name="checkin_last_seen">
+        <item quantity="one">Not changed or checked for %d month.</item>
+        <item quantity="other">Not changed or checked for %d months.</item>
+    </plurals>
+    <string name="checkin_still_there">Still there</string>
+    <string name="checkin_moved">Moved…</string>
+    <string name="checkin_gone">Gone</string>
+    <string name="checkin_skip">Skip</string>
+    <string name="checkin_moved_title">Where is “%1$s” now?</string>
+    <string name="checkin_gone_done">“%1$s” deleted</string>
+    <string name="checkin_done_title">All checked</string>
+    <string name="checkin_done_body">Thanks! Wain Hattayta will ask about these again in a year.</string>
+    <string name="checkin_done_action">Done</string>
+
+    <!-- Batch mode (long-press a card) -->
+    <plurals name="selection_count">
+        <item quantity="one">%d selected</item>
+        <item quantity="other">%d selected</item>
+    </plurals>
+    <string name="selection_select">Select</string>
+    <string name="selection_cancel">Cancel selection</string>
+    <string name="selection_select_all">Select all</string>
+    <string name="selection_mark_returned">Mark as returned</string>
+    <string name="selection_delete">Delete selected</string>
+    <plurals name="selection_deleted">
+        <item quantity="one">Deleted %d item</item>
+        <item quantity="other">Deleted %d items</item>
+    </plurals>
+    <string name="action_undo">Undo</string>
+    <plurals name="delete_items_title">
+        <item quantity="one">Delete %d item?</item>
+        <item quantity="other">Delete %d items?</item>
+    </plurals>
+    <string name="delete_item_title">Delete “%1$s”?</string>
+    <string name="delete_items_body">Photos and places are removed from this phone. You can still undo for a few seconds.</string>
+    <string name="selection_move">Move to…</string>
+    <plurals name="move_title">
+        <item quantity="one">Move %d item</item>
+        <item quantity="other">Move %d items</item>
+    </plurals>
+    <string name="move_action">Move</string>
+    <plurals name="selection_moved">
+        <item quantity="one">Moved %1$d item to “%2$s”</item>
+        <item quantity="other">Moved %1$d items to “%2$s”</item>
+    </plurals>
+    <string name="selection_already_there">Already in “%1$s”</string>
+    <plurals name="selection_marked_returned">
+        <item quantity="one">%d item marked as returned</item>
+        <item quantity="other">%d items marked as returned</item>
+    </plurals>
+
+    <!-- App lock -->
+    <string name="lock_menu">App lock</string>
+    <string name="lock_title">Wain Hattayta is locked</string>
+    <string name="lock_body">Unlock with your fingerprint, face or screen lock.</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_prompt_title">Unlock Wain Hattayta</string>
+    <string name="lock_prompt_enable">Turn on app lock</string>
+    <string name="lock_prompt_disable">Turn off app lock</string>
+    <string name="lock_enabled">App lock is on. Wain Hattayta asks to unlock when you come back after a minute or more.</string>
+    <string name="lock_disabled">App lock is off.</string>
+    <string name="lock_needs_screen_lock">Set up a screen lock (PIN, pattern or password) in your phone\'s settings first.</string>
+
+    <!-- Share where it is -->
+    <string name="share_action">Share where it is</string>
+    <string name="share_as_text">Share as text</string>
+    <string name="share_with_photos">Share with photos</string>
+    <string name="share_title">Share “%1$s”</string>
+    <string name="share_text" translatable="false">%1$s → %2$s</string>
+    <string name="share_text_lent">%1$s → lent to %2$s (usually: %3$s)</string>
+
+    <!-- Full-screen photo -->
+    <string name="photo_open">Open photo full screen</string>
+    <string name="photo_close">Close photo</string>
+
+    <!-- Camera -->
+    <string name="capture_permission_rationale">Wain Hattayta needs the camera to photograph where you put things. Photos stay on this phone.</string>
+    <string name="capture_permission_denied">Camera access is turned off for Wain Hattayta. Turn it on in Settings › Permissions › Camera. Photos stay on this phone.</string>
+    <string name="capture_allow_camera">Allow camera</string>
+    <string name="capture_open_settings">Open settings</string>
+    <string name="capture_close">Close camera</string>
+    <string name="capture_place_hint">Photograph where it is: the shelf, box or drawer</string>
+    <string name="capture_failed">Couldn\'t take the photo. Try again.</string>
+
+    <!-- New / edit item -->
+    <string name="edit_title_new">New stash</string>
+    <string name="edit_title_existing">Stashed item</string>
+    <string name="edit_save">Save</string>
+    <string name="edit_name_label">What is it?</string>
+    <string name="edit_place_label">Where did you put it?</string>
+    <string name="edit_place_placeholder">Top drawer, blue box</string>
+    <string name="edit_place_photo_add">Add a photo of where it is</string>
+    <string name="edit_place_photo_title">Where it is</string>
+    <string name="edit_place_photo_retake">Retake photo of where it is</string>
+    <string name="edit_place_photo_remove">Remove photo of where it is</string>
+    <string name="edit_keywords_title">Search keywords</string>
+    <string name="edit_remove_keyword">Remove %1$s</string>
+    <string name="edit_add_keyword_label">Add a keyword</string>
+    <string name="edit_add_keyword_placeholder">e.g. travel wallet</string>
+    <string name="edit_add_keyword">Add keyword</string>
+    <string name="edit_lent_to_label">Lent to (optional)</string>
+    <string name="edit_returned">Returned</string>
+    <string name="edit_note_label">Note (optional)</string>
+    <string name="dup_title">You already have “%1$s”</string>
+    <string name="dup_where">It\'s in “%1$s”.</string>
+    <plurals name="dup_more">
+        <item quantity="one">%d more item has this name.</item>
+        <item quantity="other">%d more items have this name.</item>
+    </plurals>
+    <string name="dup_open_existing">Open existing</string>
+    <string name="dup_save_anyway">Save anyway</string>
+    <string name="edit_delete_title">Delete this item?</string>
+    <string name="edit_delete_body">The photo and its location will be removed from this phone.</string>
+
+    <!-- On-device AI -->
+    <string name="ai_thinking">Recognizing on-device…</string>
+    <string name="ai_suggested_nano">Suggested by Gemini Nano, on this phone</string>
+    <string name="ai_suggested_labels">Suggested by on-device image labels</string>
+    <string name="ai_no_idea">Couldn\'t recognize it. Just type what it is.</string>
+    <string name="ai_nano_downloading">Gemini Nano is downloading. Suggestions get smarter once it\'s ready.</string>
+    <string name="ai_nano_offer">Get smarter suggestions with Gemini Nano</string>
+    <string name="ai_nano_prompt_title">Smarter suggestions?</string>
+    <string name="ai_nano_prompt_body">Wain Hattayta can use Gemini Nano, Google\'s on-device AI, to name what\'s in your photos and add better search keywords. It runs entirely on this phone: nothing is uploaded.\n\nIt\'s a large one-time download, handled by Android. Wi-Fi recommended.\n\nWithout it, Wain Hattayta uses simpler built-in image labels.</string>
+    <string name="ai_nano_prompt_download">Download</string>
+    <string name="ai_nano_prompt_decline">No thanks</string>
+
+    <!-- Backup: menu and dialogs -->
+    <string name="backup_more_options">More options</string>
+    <string name="backup_menu_back_up">Back up…</string>
+    <string name="backup_menu_restore">Restore…</string>
+    <string name="backup_export_title">Back up your stash</string>
+    <string name="backup_export_body">All items and photos go into one encrypted file. Choose a password for it: you\'ll need it to restore, and a forgotten password can\'t be recovered.</string>
+    <string name="backup_password">Password</string>
+    <string name="backup_repeat_password">Repeat password</string>
+    <string name="backup_choose_location">Choose where to save</string>
+    <string name="backup_restore_title">Restore from backup</string>
+    <string name="backup_restore_body">Items from the backup are added to this phone. Nothing that\'s already here is changed or deleted.</string>
+    <string name="backup_restore_password">Backup password</string>
+    <string name="backup_restore_action">Restore</string>
+    <string name="backup_working_export">Backing up…</string>
+    <string name="backup_working_restore">Restoring…</string>
+    <string name="backup_keep_open">Keep Wain Hattayta open until this finishes.</string>
+
+    <!-- Backup: password checks -->
+    <plurals name="backup_password_too_short">
+        <item quantity="one">Use at least %d character.</item>
+        <item quantity="other">Use at least %d characters.</item>
+    </plurals>
+    <string name="backup_password_mismatch">The passwords don\'t match.</string>
+
+    <!-- Backup: results -->
+    <plurals name="backup_done">
+        <item quantity="one">Backed up %d item. Keep the file and its password somewhere safe: without the password it can\'t be opened.</item>
+        <item quantity="other">Backed up %d items. Keep the file and its password somewhere safe: without the password it can\'t be opened.</item>
+    </plurals>
+    <string name="backup_start_again">Please start the backup again.</string>
+    <plurals name="restore_added">
+        <item quantity="one">Restored %d item.</item>
+        <item quantity="other">Restored %d items.</item>
+    </plurals>
+    <plurals name="restore_skipped">
+        <item quantity="one">%d item already on this phone was skipped.</item>
+        <item quantity="other">%d items already on this phone were skipped.</item>
+    </plurals>
+    <string name="restore_nothing_new">Nothing new: everything in that backup is already on this phone.</string>
+    <string name="restore_empty">That backup is empty.</string>
+
+    <!-- Backup: errors -->
+    <string name="backup_error_not_a_backup">That file isn\'t a Wain Hattayta backup.</string>
+    <string name="backup_error_wrong_password">Wrong password, or the file is damaged.</string>
+    <string name="backup_error_damaged">This backup is damaged and can\'t be restored. Nothing was changed.</string>
+    <string name="backup_error_newer_version">This backup was made by a newer version of Wain Hattayta. Update the app, then try again.</string>
+    <string name="backup_error_read">Couldn\'t read that file.</string>
+    <string name="backup_error_write">Couldn\'t save the backup there. Try another place.</string>
+    <string name="restore_failed">Restore failed. Nothing was changed.</string>
+    <string name="backup_failed">Backup failed.</string>
+
+    <!-- Backup reminder card -->
+    <string name="reminder_first_title">Back up your stash</string>
+    <string name="reminder_first_body">Everything you\'ve stashed lives only on this phone. An encrypted backup keeps it safe if the phone is lost, broken or replaced.</string>
+    <string name="reminder_stale_title">Time for a backup</string>
+    <plurals name="reminder_stale_days">
+        <item quantity="one">Your last backup was %d day ago.</item>
+        <item quantity="other">Your last backup was %d days ago.</item>
+    </plurals>
+    <plurals name="reminder_stale_changed">
+        <item quantity="one">%d item has changed since.</item>
+        <item quantity="other">%d items have changed since.</item>
+    </plurals>
+    <string name="reminder_later">Later</string>
+    <string name="reminder_back_up_now">Back up now</string>
+
+    <!-- Voice notes and voice input -->
+    <string name="voice_title">Voice notes</string>
+    <string name="voice_record">Record a voice note</string>
+    <string name="voice_stop">Stop recording</string>
+    <string name="voice_recording">Recording… %1$s</string>
+    <string name="voice_play">Play voice note</string>
+    <string name="voice_pause">Pause</string>
+    <string name="voice_delete">Delete voice note</string>
+    <string name="voice_empty">No voice notes yet</string>
+    <string name="voice_too_short">That recording was too short.</string>
+    <string name="voice_record_failed">Couldn\'t start recording. Check the microphone permission.</string>
+    <string name="voice_mic_needed">Microphone access is needed to record a voice note. Allow it in Settings › Permissions › Microphone.</string>
+    <string name="voice_stt_unavailable">Voice input isn\'t available on this phone without the internet. Type it instead — your recordings stay on this phone.</string>
+    <string name="voice_listen">Listening… speak now</string>
+    <string name="voice_name_mic">Enter the name by voice</string>
+    <string name="voice_search_mic">Search by voice</string>
+    <string name="voice_transcript_unavailable">No text for this recording yet.</string>
+
+    <!-- History, favorites, categories -->
+    <string name="history_title">History</string>
+    <string name="history_empty">No history yet</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_clear_title">Clear history?</string>
+    <string name="history_clear_body">All activity history will be deleted. This can\'t be undone.</string>
+    <string name="history_add">Added</string>
+    <string name="history_edit">Edited</string>
+    <string name="history_move">Moved from “%1$s” to “%2$s”</string>
+    <string name="history_delete">Deleted</string>
+    <string name="history_check">Confirmed still there</string>
+    <string name="history_restore">Restored</string>
+    <string name="favorites_filter">Favorites %1$d</string>
+    <string name="favorite_add">Add to favorites</string>
+    <string name="favorite_remove">Remove from favorites</string>
+    <string name="category_title">Category</string>
+    <string name="category_none">No category</string>
+    <string name="item_added_on">Added %1$s</string>
+    <string name="item_updated_on">Last changed %1$s</string>
+    <string name="place_history_title">Place history</string>
+    <string name="widget_description">Find where you put things, right from your home screen</string>
+</resources>
