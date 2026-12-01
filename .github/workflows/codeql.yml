@@ -1,0 +1,80 @@
+# CodeQL code scanning ("advanced setup"). Replaces GitHub's default setup, whose
+# automatic Gradle build reused cached compiler output whenever no Kotlin had
+# changed, so CodeQL saw no code and failed ("could not process any code written
+# in Java/Kotlin"). Here the app is always really compiled, with the build cache off.
+# Results show under Security › Code scanning, same as before.
+name: CodeQL
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'LICENSE', '.github/ISSUE_TEMPLATE/**']
+  pull_request:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'LICENSE', '.github/ISSUE_TEMPLATE/**']
+  schedule:
+    - cron: '17 3 * * 1' # weekly (Monday): new queries can find issues in unchanged code
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write # upload results to code scanning
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - language: actions # the workflows themselves
+            build-mode: none
+          - language: java-kotlin
+            build-mode: manual
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Files uploaded through the GitHub website lose their executable bit.
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Set up JDK 25
+        if: matrix.language == 'java-kotlin'
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      # Downloads only (dependencies, wrapper); CodeQL runs never write the cache.
+      - name: Set up Gradle
+        if: matrix.language == 'java-kotlin'
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-provider: basic
+          cache-read-only: true
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: ${{ matrix.build-mode }}
+
+      # CodeQL reads Kotlin by watching the compiler run, so the build cache must be
+      # off: a cache hit skips the compiler and CodeQL would see nothing.
+      - name: Build (CodeQL watches the Kotlin compiler)
+        if: matrix.build-mode == 'manual'
+        run: ./gradlew assembleDebug --no-build-cache --no-configuration-cache --stacktrace
+
+      - name: Analyze
+        uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with:
+          category: /language:${{ matrix.language }}

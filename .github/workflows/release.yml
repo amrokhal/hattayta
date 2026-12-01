@@ -1,0 +1,154 @@
+# Publishes a debug-signed APK as a GitHub Release when a version tag is pushed:
+#   git tag v1.0.0 && git push origin v1.0.0
+# Tags: vX.Y.Z, or vX.Y.Z-beta.N / -rc.N for pre-releases. Setup: RELEASING.md.
+#
+# v1.0.0 is debug-signed on purpose: direct APK distribution, no Google Play,
+# same as DAYN and Tahmeel. A dedicated release key is a distribution decision
+# for later; switching keys means existing users must reinstall (uninstall first).
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+# Needed to create the release; nothing else is writable.
+permissions:
+  contents: write
+
+# Never run two releases at once, and never cancel one halfway.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Release APK
+    runs-on: ubuntu-24.04 # pinned: ubuntu-latest moves to 26.04 from 2026-10-19; upgrade deliberately
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # to check the tag is on main
+
+      # Files uploaded through the GitHub website lose their executable bit.
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Read version from tag
+        id: version
+        shell: python
+        run: |
+          import os, re
+          tag = os.environ["GITHUB_REF_NAME"]
+          m = re.fullmatch(r"v(\d+)\.(\d+)\.(\d+)(?:-(beta|rc)\.(\d+))?", tag)
+          if not m:
+              raise SystemExit(f"::error title=Bad tag::'{tag}' is not vX.Y.Z or vX.Y.Z-beta.N / -rc.N")
+          major, minor, patch = (int(m[i]) for i in (1, 2, 3))
+          pre = m[4] is not None
+          n = int(m[5]) if pre else 0
+          if minor > 99 or patch > 99:
+              raise SystemExit("::error title=Bad tag::minor and patch must be ≤ 99")
+          if (m[4] == "beta" and not 1 <= n <= 49) or (m[4] == "rc" and not 1 <= n <= 48):
+              raise SystemExit("::error title=Bad tag::use beta.1–beta.49 or rc.1–rc.48")
+          # Last two digits: beta.N = N, rc.N = 50+N, final = 99. So codes always rise:
+          # v1.2.3-beta.2 -> 1020302, v1.2.3-rc.1 -> 1020351, v1.2.3 -> 1020399, v1.2.4-beta.1 -> 1020401
+          stage = n if m[4] == "beta" else 50 + n if m[4] == "rc" else 99
+          code = (major * 10_000 + minor * 100 + patch) * 100 + stage
+          name = tag[1:]
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              env.write(f"WAIN_VERSION_NAME={name}\nWAIN_VERSION_CODE={code}\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"name={name}\ncode={code}\nprerelease={'true' if pre else 'false'}\n")
+          print(f"Version {name} (code {code}){' pre-release' if pre else ''}")
+
+      - name: Tag must point at a commit on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error title=Not on main::Release tags must point at a commit that's on main (merged and tested)."
+            exit 1
+          fi
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-provider: basic
+
+      # No signing key is configured: the build signs with the debug key
+      # (see app/build.gradle.kts). Direct install only, no Google Play.
+      - name: Test and build release APK
+        run: ./gradlew testDebugUnitTest assembleRelease --stacktrace
+
+      - name: Verify signature, name files, write notes
+        id: files
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NAME: ${{ steps.version.outputs.name }}
+          CODE: ${{ steps.version.outputs.code }}
+        run: |
+          apk=app/build/outputs/apk/release/app-release.apk
+          if [ ! -f "$apk" ]; then
+            echo "::error title=No build::No release APK was produced."
+            ls -la app/build/outputs/apk/release/ || true
+            exit 1
+          fi
+          # Never publish an APK that can use the internet (see check-permissions.sh).
+          .github/scripts/check-permissions.sh "$apk"
+
+          build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$build_tools/apksigner" verify --verbose --print-certs "$apk" | tee "$RUNNER_TEMP/signature.txt"
+          cert=$(grep -i 'certificate SHA-256 digest' "$RUNNER_TEMP/signature.txt" | grep -oiE '[0-9a-f]{64}' | head -1 | tr 'A-F' 'a-f')
+          if [ -z "$cert" ]; then
+            echo "::error title=No certificate fingerprint::Couldn't read the signing certificate's SHA-256 from apksigner. Output above."
+            exit 1
+          fi
+          echo "Signing certificate SHA-256: $cert"
+
+          out="wainhattayta-$NAME.apk"
+          cp "$apk" "$out"
+          # Kept with the release forever, to decode crash reports from this exact build.
+          cp app/build/outputs/mapping/release/mapping.txt "wainhattayta-$NAME-mapping.txt"
+          sha256sum "$out" > "$out.sha256"
+          sha=$(cut -d' ' -f1 "$out.sha256")
+
+          changes=$(gh api "repos/$GITHUB_REPOSITORY/releases/generate-notes" -f tag_name="$GITHUB_REF_NAME" --jq .body)
+          {
+            echo "## Install"
+            echo "Download **$out** below and open it on your phone (allow *Install unknown apps* for your browser or file manager)."
+            echo "To get updates automatically, add this repository to [Obtainium](https://github.com/ImranR98/Obtainium)."
+            echo
+            echo "Version $NAME (versionCode $CODE). Requires Android 8.0+."
+            echo
+            echo "## Verify"
+            echo '| | SHA-256 |'
+            echo '|---|---|'
+            echo "| APK file | \`$sha\` |"
+            echo "| Signing certificate | \`$cert\` |"
+            echo
+            echo "This release is signed with the debug key (direct install only, no Google Play). If a later release switches to a dedicated key, uninstall this one first — Android refuses to update across different signing keys."
+            echo
+            echo "$changes"
+          } > "$RUNNER_TEMP/notes.md"
+          echo "apk=$out" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          APK: ${{ steps.files.outputs.apk }}
+          NAME: ${{ steps.version.outputs.name }}
+          PRERELEASE: ${{ steps.version.outputs.prerelease }}
+        run: |
+          flags=()
+          if [ "$PRERELEASE" = "true" ]; then flags+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" "$APK" "$APK.sha256" "wainhattayta-$NAME-mapping.txt" \
+            --verify-tag \
+            --title "Wain Hattayta $NAME" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            "${flags[@]}"

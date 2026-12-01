@@ -1,0 +1,241 @@
+# Builds and tests every pull request and every push to main.
+# A PR is ready to merge when this check is green.
+name: Android CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch: # "Run workflow" button on the Actions tab
+
+# A new push to the same PR cancels the run that's still going.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Read-only token: CI never pushes, comments or changes the repo.
+permissions:
+  contents: read
+
+jobs:
+  # Docs-only changes (Markdown, license, issue forms) don't need a 15-minute
+  # build. "Build, test, lint" is a required check, so instead of not starting
+  # the workflow (which would leave the check pending forever), the build job
+  # is skipped, and GitHub counts a skipped required check as passed.
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      build: ${{ steps.detect.outputs.build }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the base commit is needed to compare against
+
+      - name: Docs-only change?
+        id: detect
+        env:
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.sha }}
+        run: |
+          case "$EVENT" in
+            pull_request) range="$PR_BASE...$PR_HEAD" ;;
+            push) range="$PUSH_BEFORE..$PUSH_AFTER" ;;
+            *) range="" ;; # manual run: always build
+          esac
+          if [ -n "$range" ] && files=$(git diff --name-only "$range" 2>/dev/null); then
+            echo "Changed files:"; echo "$files"
+            build=$(echo "$files" | .github/scripts/needs-build.sh)
+          else
+            build=true # manual run, new branch, or history we can't compare: build
+          fi
+          echo "build=$build" >> "$GITHUB_OUTPUT"
+          if [ "$build" = false ]; then
+            echo "::notice title=Build skipped::Only docs changed (Markdown, license or issue forms), so the build, tests and emulator checks were skipped."
+          fi
+
+  build:
+    name: Build, test, lint
+    needs: changes
+    if: needs.changes.outputs.build == 'true'
+    runs-on: ubuntu-24.04 # pinned: ubuntu-latest moves to 26.04 from 2026-10-19; upgrade deliberately
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # Files uploaded through the GitHub website lose their executable bit,
+      # so gradlew arrives as 100644 and ./gradlew would fail. Restore it.
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      # gradle/gradle-daemon-jvm.properties asks for Java 25; installing it here
+      # avoids Gradle downloading a JDK on every run.
+      - name: Set up JDK 25
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      # Caches Gradle downloads and build outputs between runs. Only pushes to main
+      # write the cache (setup-gradle's default), so a PR can't poison builds of main.
+      # "basic" = the open-source provider on top of GitHub's own cache: free for
+      # private repos. The default "enhanced" provider is closed-source, only a free
+      # preview for private repos, and sends cache metadata to Gradle.
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-provider: basic
+
+      # Release is built too (signed with the debug key, so no secrets needed): it
+      # runs R8 code shrinking, which can break things a debug build never touches.
+      - name: Build debug and release APKs
+        run: ./gradlew assembleDebug assembleRelease assembleDebugAndroidTest --stacktrace
+
+      # Wain Hattayta promises it can't use the internet. Libraries can add permissions
+      # behind our back (ML Kit adds INTERNET), so check the finished APKs.
+      - name: No internet permission in the built apps
+        run: |
+          .github/scripts/check-permissions.sh \
+            app/build/outputs/apk/debug/app-debug.apk \
+            app/build/outputs/apk/release/app-release.apk
+
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      - name: Lint
+        run: ./gradlew lintDebug --stacktrace
+
+      # The build regenerates app/schemas/. If that changed anything, the PR
+      # changed the database without committing the new schema (needed for
+      # migrations), so fail with instructions instead of letting it slip by.
+      - name: Room schema is committed
+        id: schema
+        run: |
+          if [ -n "$(git status --porcelain -- app/schemas)" ]; then
+            echo "::error title=Room schema not committed::Build changed app/schemas/. Commit the generated files (build locally, or download the room-schemas artifact of this run) with this PR."
+            git status --porcelain -- app/schemas
+            git diff -- app/schemas
+            # Each new or changed schema file as an annotation too: readable from the
+            # PR page and the API even where downloading artifacts isn't possible.
+            git ls-files --others --modified --exclude-standard -- app/schemas | while read -r f; do
+              body=$(sed -e 's/%/%25/g' "$f" | awk '{printf "%s%%0A", $0}')
+              echo "::notice title=Generated schema: $f::$body"
+            done
+            exit 1
+          fi
+
+      # The generated schema files, so they can be committed without a local build.
+      - name: Upload generated Room schemas
+        if: ${{ failure() && steps.schema.outcome == 'failure' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: room-schemas
+          path: app/schemas/
+
+      # One-line results on the run and the PR, and a guard against "green but
+      # tested nothing" (e.g. a filter or source-set change that skips all tests).
+      - name: Summarize tests and lint
+        if: ${{ !cancelled() }}
+        shell: python
+        run: |
+          import glob, xml.etree.ElementTree as ET
+          from collections import Counter
+          tests = failed = skipped = 0
+          for f in glob.glob("app/build/test-results/testDebugUnitTest/*.xml"):
+              r = ET.parse(f).getroot()
+              tests += int(r.get("tests", 0))
+              failed += int(r.get("failures", 0)) + int(r.get("errors", 0))
+              skipped += int(r.get("skipped", 0))
+          lint = Counter()
+          lint_ids = Counter()
+          lint_reports = glob.glob("app/build/reports/lint-results-debug.xml")
+          for f in lint_reports:
+              for issue in ET.parse(f).getroot().iter("issue"):
+                  lint[issue.get("severity")] += 1
+                  lint_ids[issue.get("id")] += 1
+          if not lint_reports:
+              lint_text = "no report found"
+          else:
+              lint_text = ", ".join(f"{n} {sev.lower()}" for sev, n in lint.most_common()) or "no issues"
+              if lint_ids:
+                  lint_text += " (" + ", ".join(f"{i} ×{n}" for i, n in lint_ids.most_common(8)) + ")"
+          print(f"::notice title=Unit tests::{tests} run, {failed} failed, {skipped} skipped")
+          print(f"::notice title=Lint::{lint_text}")
+          with open(__import__("os").environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write(f"### Results\n| | |\n|---|---|\n| Unit tests | {tests} run, {failed} failed, {skipped} skipped |\n| Lint | {lint_text} |\n")
+          if tests == 0:
+              print("::error title=No tests ran::testDebugUnitTest produced no results")
+              raise SystemExit(1)
+
+      # Download from the run's Summary page and install with:
+      #   adb install -r app-debug.apk
+      - name: Upload debug APK
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wainhattayta-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 14
+          if-no-files-found: error
+
+      # R8 renames classes in release builds; this file turns crash stack traces
+      # back into real names (Android Studio: Build › Analyze APK… › Load mapping,
+      # or `retrace mapping.txt crash.txt`).
+      - name: Upload release mapping
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-mapping
+          path: app/build/outputs/mapping/release/mapping.txt
+          retention-days: 14
+          if-no-files-found: error
+
+      # Installs both builds on an emulator and checks the app starts, keeps
+      # running, and survives being killed and reopened. Catches R8 removing
+      # something needed at runtime (v0.1.0-beta.1 crashed on launch that way).
+      - name: Enable KVM for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Launch and offline tests on emulator
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: |
+            .github/scripts/smoke-test.sh app/build/outputs/apk/debug/app-debug.apk "Debug build"
+            .github/scripts/smoke-test.sh app/build/outputs/apk/release/app-release.apk "Release build (R8)"
+            .github/scripts/offline-test.sh
+
+      # The R8 build, signed with the debug key: install it to test shrinking on a
+      # phone (uninstall real releases first; signatures differ). Not a release.
+      - name: Upload release test APK
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: wainhattayta-release-test-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Upload test and lint reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: reports
+          path: |
+            app/build/reports/tests/
+            app/build/test-results/
+            app/build/reports/lint-results-debug.*
+          retention-days: 14
+          if-no-files-found: ignore
