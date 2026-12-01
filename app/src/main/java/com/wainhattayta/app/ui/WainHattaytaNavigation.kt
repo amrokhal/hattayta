@@ -146,6 +146,10 @@ fun WainHattaytaNavigation(
                 )
             }
             entry<EditRoute> { route ->
+                // LocalContext.current is @Composable: it must be read here in the
+                // entry's @Composable scope, not inside the viewModel { } factory
+                // lambda (that lambda is not a @Composable context).
+                val appContext = LocalContext.current.applicationContext
                 EditItemScreen(
                     viewModel = viewModel {
                         EditItemViewModel(
@@ -153,7 +157,7 @@ fun WainHattaytaNavigation(
                             tagger = container.tagger,
                             photos = container.photos,
                             voiceNotes = container.voiceNotes,
-                            appContext = LocalContext.current.applicationContext,
+                            appContext = appContext,
                             appScope = container.appScope,
                             itemId = route.itemId,
                             newPhotoPath = route.photoPath,
