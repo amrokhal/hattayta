@@ -148,8 +148,17 @@ jobs:
         run: |
           flags=()
           if [ "$PRERELEASE" = "true" ]; then flags+=(--prerelease); fi
-          gh release create "$GITHUB_REF_NAME" "$APK" "$APK.sha256" "wainhattayta-$NAME-mapping.txt" \
-            --verify-tag \
-            --title "Wain Hattayta $NAME" \
-            --notes-file "$RUNNER_TEMP/notes.md" \
-            "${flags[@]}"
+          # The tag may already have a release: the GitHub website cannot
+          # create a bare tag, so a release created there (draft or
+          # published) is how the tag comes to exist. Upload to it instead
+          # of failing on "already exists"; creating is the fallback.
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$APK" "$APK.sha256" "wainhattayta-$NAME-mapping.txt" --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "Wain Hattayta $NAME" --notes-file "$RUNNER_TEMP/notes.md" "${flags[@]}"
+          else
+            gh release create "$GITHUB_REF_NAME" "$APK" "$APK.sha256" "wainhattayta-$NAME-mapping.txt" \
+              --verify-tag \
+              --title "Wain Hattayta $NAME" \
+              --notes-file "$RUNNER_TEMP/notes.md" \
+              "${flags[@]}"
+          fi
