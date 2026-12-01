@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature android:name="android.hardware.camera.any" android:required="false" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- No INTERNET permission, so this app cannot open any network connection.
+         ML Kit's libraries ask for INTERNET to upload usage statistics to Google
+         (vision-internal-vkp, datatransport); tools:node="remove" strips it from the
+         merged manifest, and CI fails if the built APK ever contains it again.
+         ACCESS_NETWORK_STATE (also added by those libraries) stays: it can only
+         read whether the phone is online, and Android 14+ requires it for the
+         upload jobs those libraries schedule (which then simply fail).
+         Gemini Nano is downloaded and run by the system's AICore service, not by
+         this app. Android's own cloud backup is switched off too (see
+         res/xml/*_rules.xml); only direct phone-to-phone transfer on Android 12+. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+
+    <application
+        android:name=".WainHattaytaApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/ic_launcher"
+        android:roundIcon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
+        android:theme="@style/Theme.WainHattayta">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Long-press the icon → "سجّل حاجة" opens the camera directly. -->
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- Home-screen widget: search / mic / add shortcuts. -->
+        <receiver
+            android:name=".ui.widget.WainHattaytaWidgetProvider"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/wain_widget_info" />
+        </receiver>
+
+        <!-- "Share where it is" with photos: lends the chosen app read access to those
+             photos only (res/xml/photo_paths.xml), through temporary content:// links. -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.photos"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/photo_paths" />
+        </provider>
+    </application>
+</manifest>
