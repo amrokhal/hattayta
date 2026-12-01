@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Arabic. Every user-visible text lives here in Arabic; the English base is in
+    values/strings.xml and must have exactly the same names (TranslationsTest
+    fails the build on a missing translation). Plurals: Arabic needs
+    zero/one/two/few/many/other.
+-->
+<resources>
+    <string name="app_name" translatable="false">ختيتها وين</string>
+
+    <!-- Launcher long-press shortcut -->
+    <string name="shortcut_capture_short">سجّلها</string>
+    <string name="shortcut_capture_long">سجّل حاجة</string>
+
+    <!-- Shared -->
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_back">رجوع</string>
+
+    <!-- Home -->
+    <string name="home_capture">سجّل حاجة جديدة</string>
+    <string name="home_search_placeholder">بتفتش عن شنو؟</string>
+    <string name="home_clear_search">مسح البحث</string>
+    <string name="home_filter_all">الكل %1$d</string>
+    <string name="home_filter_lent">المُعارة %1$d</string>
+    <string name="home_no_match_title">ما لقينا «%1$s»</string>
+    <string name="home_no_match_body">ما لقينا الحاجة دي في سجلاتك.</string>
+    <string name="home_lent_to">أُعيرت إلى %1$s</string>
+    <string name="home_last_stored_in">آخر مكان: %1$s</string>
+    <string name="home_empty_title">لسه ما سجّلت حاجة</string>
+    <string name="home_empty_body">صوّر حاجتك وانت بتحطها في مكانها. وبعد شهور، اسأل: «وين جواز السفر؟» وهتلاقي الإجابة.</string>
+
+    <!-- Sorting the grid -->
+    <string name="sort_title">ترتيب</string>
+    <string name="sort_updated">آخر تغيير</string>
+    <string name="sort_added">آخر إضافة</string>
+    <string name="sort_name">الاسم (أ–ي)</string>
+    <string name="sort_place">المكان (أ–ي)</string>
+
+    <!-- Places: browse by where things are -->
+    <string name="places_title">الأماكن</string>
+    <plurals name="places_count">
+        <item quantity="zero">%d عنصر</item>
+        <item quantity="one">%d عنصر</item>
+        <item quantity="two">%d عنصران</item>
+        <item quantity="few">%d عناصر</item>
+        <item quantity="many">%d عنصرًا</item>
+        <item quantity="other">%d عنصر</item>
+    </plurals>
+    <string name="places_empty_title">لسه ما في أماكن</string>
+    <string name="places_empty_body">الأماكن بتظهر هنا أول ما تسجّل حاجة.</string>
+    <string name="places_filter_clear">عرض كل الأماكن</string>
+    <string name="home_place_empty">ما عاد في حاجة محفوظة هنا.</string>
+    <string name="places_rename_cd">إعادة تسمية «%1$s»</string>
+    <string name="places_rename_title">إعادة تسمية المكان</string>
+    <string name="places_rename_action">إعادة تسمية</string>
+    <string name="places_renamed">تمت إعادة التسمية إلى «%1$s»</string>
+    <plurals name="places_merge_hint">
+        <item quantity="zero">ستنضم إلى «%2$s» التي فيها %1$d عنصر.</item>
+        <item quantity="one">ستنضم إلى «%2$s» التي فيها %1$d عنصر.</item>
+        <item quantity="two">ستنضم إلى «%2$s» التي فيها %1$d عنصران.</item>
+        <item quantity="few">ستنضم إلى «%2$s» التي فيها %1$d عناصر.</item>
+        <item quantity="many">ستنضم إلى «%2$s» التي فيها %1$d عنصرًا.</item>
+        <item quantity="other">ستنضم إلى «%2$s» التي فيها %1$d عنصر.</item>
+    </plurals>
+
+    <!-- "Still there?" check-ins -->
+    <plurals name="checkin_card_title">
+        <item quantity="zero">%d عنصر لم يُراجَع منذ سنة</item>
+        <item quantity="one">%d عنصر لم يُراجَع منذ سنة</item>
+        <item quantity="two">%d عنصران لم يُراجَعا منذ سنة</item>
+        <item quantity="few">%d عناصر لم تُراجَع منذ سنة</item>
+        <item quantity="many">%d عنصرًا لم يُراجَع منذ سنة</item>
+        <item quantity="other">%d عنصر لم يُراجَع منذ سنة</item>
+    </plurals>
+    <string name="checkin_card_body">لسه في مكانها زي ما سجّلت؟ مراجعة سريعة بتخلي الإجابات صح.</string>
+    <string name="checkin_review">مراجعة</string>
+    <string name="checkin_title">لسه في مكانها؟</string>
+    <string name="checkin_progress">%1$d من %2$d</string>
+    <plurals name="checkin_last_seen">
+        <item quantity="zero">لم يتغيّر ولم يُراجَع منذ %d شهر.</item>
+        <item quantity="one">لم يتغيّر ولم يُراجَع منذ %d شهر.</item>
+        <item quantity="two">لم يتغيّر ولم يُراجَع منذ %d شهرين.</item>
+        <item quantity="few">لم يتغيّر ولم يُراجَع منذ %d أشهر.</item>
+        <item quantity="many">لم يتغيّر ولم يُراجَع منذ %d شهرًا.</item>
+        <item quantity="other">لم يتغيّر ولم يُراجَع منذ %d شهر.</item>
+    </plurals>
+    <string name="checkin_still_there">لسه في مكانها</string>
+    <string name="checkin_moved">اتنقلت…</string>
+    <string name="checkin_gone">اختفت</string>
+    <string name="checkin_skip">تخطي</string>
+    <string name="checkin_moved_title">وين «%1$s» دلوقتي؟</string>
+    <string name="checkin_gone_done">تم حذف «%1$s»</string>
+    <string name="checkin_done_title">تمت المراجعة</string>
+    <string name="checkin_done_body">شكرًا! هنسألك عن الحاجات دي تاني بعد سنة.</string>
+    <string name="checkin_done_action">تم</string>
+
+    <!-- Batch mode (long-press a card) -->
+    <plurals name="selection_count">
+        <item quantity="zero">%d محدد</item>
+        <item quantity="one">%d محدد</item>
+        <item quantity="two">%d محددان</item>
+        <item quantity="few">%d محدد</item>
+        <item quantity="many">%d محددًا</item>
+        <item quantity="other">%d محدد</item>
+    </plurals>
+    <string name="selection_select">تحديد</string>
+    <string name="selection_cancel">إلغاء التحديد</string>
+    <string name="selection_select_all">تحديد الكل</string>
+    <string name="selection_mark_returned">تعليم كمُرجَعة</string>
+    <string name="selection_delete">حذف المحدد</string>
+    <plurals name="selection_deleted">
+        <item quantity="zero">حُذف %d عنصر</item>
+        <item quantity="one">حُذف %d عنصر</item>
+        <item quantity="two">حُذف %d عنصران</item>
+        <item quantity="few">حُذف %d عناصر</item>
+        <item quantity="many">حُذف %d عنصرًا</item>
+        <item quantity="other">حُذف %d عنصر</item>
+    </plurals>
+    <string name="action_undo">تراجع</string>
+    <plurals name="delete_items_title">
+        <item quantity="zero">حذف %d عنصر؟</item>
+        <item quantity="one">حذف %d عنصر؟</item>
+        <item quantity="two">حذف %d عنصرين؟</item>
+        <item quantity="few">حذف %d عناصر؟</item>
+        <item quantity="many">حذف %d عنصرًا؟</item>
+        <item quantity="other">حذف %d عنصر؟</item>
+    </plurals>
+    <string name="delete_item_title">حذف «%1$s»؟</string>
+    <string name="delete_items_body">الصورة والمكان هيتمسحوا من التلفون ده. تقدر تتراجع لثواني.</string>
+    <string name="selection_move">نقل إلى…</string>
+    <plurals name="move_title">
+        <item quantity="zero">نقل %d عنصر</item>
+        <item quantity="one">نقل %d عنصر</item>
+        <item quantity="two">نقل %d عنصرين</item>
+        <item quantity="few">نقل %d عناصر</item>
+        <item quantity="many">نقل %d عنصرًا</item>
+        <item quantity="other">نقل %d عنصر</item>
+    </plurals>
+    <string name="move_action">نقل</string>
+    <plurals name="selection_moved">
+        <item quantity="zero">نُقل %1$d عنصر إلى «%2$s»</item>
+        <item quantity="one">نُقل %1$d عنصر إلى «%2$s»</item>
+        <item quantity="two">نُقل %1$d عنصران إلى «%2$s»</item>
+        <item quantity="few">نُقل %1$d عناصر إلى «%2$s»</item>
+        <item quantity="many">نُقل %1$d عنصرًا إلى «%2$s»</item>
+        <item quantity="other">نُقل %1$d عنصر إلى «%2$s»</item>
+    </plurals>
+    <string name="selection_already_there">موجودة أصلًا في «%1$s»</string>
+    <plurals name="selection_marked_returned">
+        <item quantity="zero">%d عنصر تم إرجاعه</item>
+        <item quantity="one">%d عنصر تم إرجاعه</item>
+        <item quantity="two">%d عنصران تم إرجاعهما</item>
+        <item quantity="few">%d عناصر تم إرجاعها</item>
+        <item quantity="many">%d عنصرًا تم إرجاعه</item>
+        <item quantity="other">%d عنصر تم إرجاعه</item>
+    </plurals>
+
+    <!-- App lock -->
+    <string name="lock_menu">قفل التطبيق</string>
+    <string name="lock_title">ختيتها وين مقفول</string>
+    <string name="lock_body">افتح ببصمتك أو وجهك أو قفل الشاشة.</string>
+    <string name="lock_unlock">فتح</string>
+    <string name="lock_prompt_title">فتح ختيتها وين</string>
+    <string name="lock_prompt_enable">تشغيل قفل التطبيق</string>
+    <string name="lock_prompt_disable">إيقاف قفل التطبيق</string>
+    <string name="lock_enabled">قفل التطبيق شغال. لما ترجع بعد دقيقة أو أكتر هيطلب منك تفتح.</string>
+    <string name="lock_disabled">قفل التطبيق متوقف.</string>
+    <string name="lock_needs_screen_lock">اعمل قفل شاشة (PIN أو نمط أو كلمة مرور) من إعدادات تلفونك أولًا.</string>
+
+    <!-- Share where it is -->
+    <string name="share_action">شارك مكانها</string>
+    <string name="share_as_text">مشاركة كنص</string>
+    <string name="share_with_photos">مشاركة بالصور</string>
+    <string name="share_title">مشاركة «%1$s»</string>
+    <string name="share_text" translatable="false">%1$s → %2$s</string>
+    <string name="share_text_lent">%1$s ← أُعيرت إلى %2$s (عادةً: %3$s)</string>
+
+    <!-- Full-screen photo -->
+    <string name="photo_open">فتح الصورة بالحجم الكامل</string>
+    <string name="photo_close">إغلاق الصورة</string>
+
+    <!-- Camera -->
+    <string name="capture_permission_rationale">ختيتها وين بيحتاج الكاميرا عشان يصوّر مكان حاجتك. الصور بتفضل على تلفونك.</string>
+    <string name="capture_permission_denied">الكاميرا مقفولة لختيتها وين. فعّلها من الإعدادات › الأذونات › الكاميرا. الصور بتفضل على تلفونك.</string>
+    <string name="capture_allow_camera">السماح بالكاميرا</string>
+    <string name="capture_open_settings">فتح الإعدادات</string>
+    <string name="capture_close">إغلاق الكاميرا</string>
+    <string name="capture_place_hint">صوّر مكانها: الرف أو الصندوق أو الدرج</string>
+    <string name="capture_failed">ما قدرنا ناخد الصورة. حاول تاني.</string>
+
+    <!-- New / edit item -->
+    <string name="edit_title_new">حاجة جديدة</string>
+    <string name="edit_title_existing">حاجة محفوظة</string>
+    <string name="edit_save">حفظ</string>
+    <string name="edit_name_label">دي شنو؟</string>
+    <string name="edit_place_label">حطيتها وين؟</string>
+    <string name="edit_place_placeholder">الدرج العلوي، الصندوق الأزرق</string>
+    <string name="edit_place_photo_add">أضف صورة لمكانها</string>
+    <string name="edit_place_photo_title">مكانها</string>
+    <string name="edit_place_photo_retake">إعادة تصوير مكانها</string>
+    <string name="edit_place_photo_remove">إزالة صورة مكانها</string>
+    <string name="edit_keywords_title">كلمات البحث</string>
+    <string name="edit_remove_keyword">إزالة %1$s</string>
+    <string name="edit_add_keyword_label">أضف كلمة</string>
+    <string name="edit_add_keyword_placeholder">مثال: محفظة السفر</string>
+    <string name="edit_add_keyword">أضف كلمة</string>
+    <string name="edit_lent_to_label">أُعيرت إلى (اختياري)</string>
+    <string name="edit_returned">رُجّعت</string>
+    <string name="edit_note_label">ملاحظة (اختياري)</string>
+    <string name="dup_title">عندك «%1$s» قبل كده</string>
+    <string name="dup_where">مكانها: «%1$s».</string>
+    <plurals name="dup_more">
+        <item quantity="zero">%d عنصر آخر له نفس الاسم.</item>
+        <item quantity="one">%d عنصر آخر له نفس الاسم.</item>
+        <item quantity="two">%d عنصران آخران لهما نفس الاسم.</item>
+        <item quantity="few">%d عناصر أخرى لها نفس الاسم.</item>
+        <item quantity="many">%d عنصرًا آخر له نفس الاسم.</item>
+        <item quantity="other">%d عنصر آخر له نفس الاسم.</item>
+    </plurals>
+    <string name="dup_open_existing">فتح الموجودة</string>
+    <string name="dup_save_anyway">حفظ برضه</string>
+    <string name="edit_delete_title">حذف الحاجة دي؟</string>
+    <string name="edit_delete_body">الصورة ومكانها هيتمسحوا من التلفون ده.</string>
+
+    <!-- On-device AI -->
+    <string name="ai_thinking">بنقرا الصورة على الجهاز…</string>
+    <string name="ai_suggested_nano">اقتراح Gemini Nano، على تلفونك</string>
+    <string name="ai_suggested_labels">اقتراح من التعرف على الصور على الجهاز</string>
+    <string name="ai_no_idea">ما عرفنا دي شنو. اكتب اسمها.</string>
+    <string name="ai_nano_downloading">Gemini Nano بيتنزل. الاقتراحات هتبقى أذكى لما يجهز.</string>
+    <string name="ai_nano_offer">اقتراحات أذكى مع Gemini Nano</string>
+    <string name="ai_nano_prompt_title">اقتراحات أذكى؟</string>
+    <string name="ai_nano_prompt_body">ختيتها وين ممكن يستخدم Gemini Nano — ذكاء اصطناعي من Google بيشتغل على الجهاز — عشان يسمّي الحاجات في صورك ويضيف كلمات بحث أحسن. كل ده بيحصل على تلفونك بس: مافي حاجة بتترفع.\n\nدي تنزيلة كبيرة لمرة واحدة، بيعملها Android. يُفضّل الواي فاي.\n\nمن غيرها، التطبيق بيستخدم التعرف البسيط على الصور.</string>
+    <string name="ai_nano_prompt_download">تنزيل</string>
+    <string name="ai_nano_prompt_decline">لا شكرًا</string>
+
+    <!-- Backup: menu and dialogs -->
+    <string name="backup_more_options">خيارات أكتر</string>
+    <string name="backup_menu_back_up">نسخة احتياطية…</string>
+    <string name="backup_menu_restore">استعادة…</string>
+    <string name="backup_export_title">نسخة احتياطية لحاجاتك</string>
+    <string name="backup_export_body">كل الحاجات والصور هتتحط في ملف واحد مشفّر. اختر كلمة مرور ليه: هتحتاجها للاستعادة، ولو نسيتها ما بتتسترجع.</string>
+    <string name="backup_password">كلمة المرور</string>
+    <string name="backup_repeat_password">أعد كلمة المرور</string>
+    <string name="backup_choose_location">اختر مكان الحفظ</string>
+    <string name="backup_restore_title">استعادة من نسخة احتياطية</string>
+    <string name="backup_restore_body">الحاجات من النسخة الاحتياطية هتتضاف لتلفونك. مافي حاجة موجودة هتتغير أو تتمسح.</string>
+    <string name="backup_restore_password">كلمة مرور النسخة</string>
+    <string name="backup_restore_action">استعادة</string>
+    <string name="backup_working_export">بنعمل النسخة الاحتياطية…</string>
+    <string name="backup_working_restore">بنستعيد…</string>
+    <string name="backup_keep_open">خلّي ختيتها وين مفتوح لحد ما يخلص.</string>
+
+    <!-- Backup: password checks -->
+    <plurals name="backup_password_too_short">
+        <item quantity="zero">استخدم %d حرف على الأقل.</item>
+        <item quantity="one">استخدم %d حرف على الأقل.</item>
+        <item quantity="two">استخدم %d حرفين على الأقل.</item>
+        <item quantity="few">استخدم %d أحرف على الأقل.</item>
+        <item quantity="many">استخدم %d حرفًا على الأقل.</item>
+        <item quantity="other">استخدم %d حرف على الأقل.</item>
+    </plurals>
+    <string name="backup_password_mismatch">كلمتا المرور ما متطابقتين.</string>
+
+    <!-- Backup: results -->
+    <plurals name="backup_done">
+        <item quantity="zero">تم نسخ %d عنصر احتياطيًا. احتفظ بالملف وكلمة المرور في مكان آمن: بدون كلمة المرور لا يمكن فتحه.</item>
+        <item quantity="one">تم نسخ %d عنصر احتياطيًا. احتفظ بالملف وكلمة المرور في مكان آمن: بدون كلمة المرور لا يمكن فتحه.</item>
+        <item quantity="two">تم نسخ %d عنصرين احتياطيًا. احتفظ بالملف وكلمة المرور في مكان آمن: بدون كلمة المرور لا يمكن فتحه.</item>
+        <item quantity="few">تم نسخ %d عناصر احتياطيًا. احتفظ بالملف وكلمة المرور في مكان آمن: بدون كلمة المرور لا يمكن فتحه.</item>
+        <item quantity="many">تم نسخ %d عنصرًا احتياطيًا. احتفظ بالملف وكلمة المرور في مكان آمن: بدون كلمة المرور لا يمكن فتحه.</item>
+        <item quantity="other">تم نسخ %d عنصر احتياطيًا. احتفظ بالملف وكلمة المرور في مكان آمن: بدون كلمة المرور لا يمكن فتحه.</item>
+    </plurals>
+    <string name="backup_start_again">لو سمحت ابدأ النسخة الاحتياطية من جديد.</string>
+    <plurals name="restore_added">
+        <item quantity="zero">تمت استعادة %d عنصر.</item>
+        <item quantity="one">تمت استعادة %d عنصر.</item>
+        <item quantity="two">تمت استعادة %d عنصرين.</item>
+        <item quantity="few">تمت استعادة %d عناصر.</item>
+        <item quantity="many">تمت استعادة %d عنصرًا.</item>
+        <item quantity="other">تمت استعادة %d عنصر.</item>
+    </plurals>
+    <plurals name="restore_skipped">
+        <item quantity="zero">تم تخطي %d عنصر موجود على هذا الهاتف.</item>
+        <item quantity="one">تم تخطي %d عنصر موجود على هذا الهاتف.</item>
+        <item quantity="two">تم تخطي %d عنصرين موجودين على هذا الهاتف.</item>
+        <item quantity="few">تم تخطي %d عناصر موجودة على هذا الهاتف.</item>
+        <item quantity="many">تم تخطي %d عنصرًا موجودًا على هذا الهاتف.</item>
+        <item quantity="other">تم تخطي %d عنصر موجود على هذا الهاتف.</item>
+    </plurals>
+    <string name="restore_nothing_new">مافي جديد: كل حاجة في النسخة دي موجودة أصلًا على تلفونك.</string>
+    <string name="restore_empty">النسخة الاحتياطية دي فاضية.</string>
+
+    <!-- Backup: errors -->
+    <string name="backup_error_not_a_backup">الملف ده مش نسخة احتياطية لختيتها وين.</string>
+    <string name="backup_error_wrong_password">كلمة المرور غلط، أو الملف تالف.</string>
+    <string name="backup_error_damaged">النسخة الاحتياطية دي تالفة وما بتتستعاد. ما اتغيرت حاجة.</string>
+    <string name="backup_error_newer_version">النسخة دي اتعملت بنسخة أجدد من التطبيق. حدّث التطبيق وبعدين حاول تاني.</string>
+    <string name="backup_error_read">ما قدرنا نقرا الملف ده.</string>
+    <string name="backup_error_write">ما قدرنا نحفظ النسخة هنا. جرب مكان تاني.</string>
+    <string name="restore_failed">الاستعادة فشلت. ما اتغيرت حاجة.</string>
+    <string name="backup_failed">النسخة الاحتياطية فشلت.</string>
+
+    <!-- Backup reminder card -->
+    <string name="reminder_first_title">اعمل نسخة احتياطية لحاجاتك</string>
+    <string name="reminder_first_body">كل اللي سجلته عايش على تلفونك بس. نسخة احتياطية مشفرة بتحفظه لو التلفون ضاع أو اتكسر أو اتبدل.</string>
+    <string name="reminder_stale_title">جه وقت النسخة الاحتياطية</string>
+    <plurals name="reminder_stale_days">
+        <item quantity="zero">آخر نسخة احتياطية كانت منذ %d يوم.</item>
+        <item quantity="one">آخر نسخة احتياطية كانت منذ %d يوم.</item>
+        <item quantity="two">آخر نسخة احتياطية كانت منذ %d يومين.</item>
+        <item quantity="few">آخر نسخة احتياطية كانت منذ %d أيام.</item>
+        <item quantity="many">آخر نسخة احتياطية كانت منذ %d يومًا.</item>
+        <item quantity="other">آخر نسخة احتياطية كانت منذ %d يوم.</item>
+    </plurals>
+    <plurals name="reminder_stale_changed">
+        <item quantity="zero">تغيّر %d عنصر منذ ذلك الحين.</item>
+        <item quantity="one">تغيّر %d عنصر منذ ذلك الحين.</item>
+        <item quantity="two">تغيّر %d عنصران منذ ذلك الحين.</item>
+        <item quantity="few">تغيّرت %d عناصر منذ ذلك الحين.</item>
+        <item quantity="many">تغيّر %d عنصرًا منذ ذلك الحين.</item>
+        <item quantity="other">تغيّر %d عنصر منذ ذلك الحين.</item>
+    </plurals>
+    <string name="reminder_later">بعدين</string>
+    <string name="reminder_back_up_now">اعمل نسخة دلوقتي</string>
+
+    <!-- Voice notes and voice input -->
+    <string name="voice_title">تسجيلات صوتية</string>
+    <string name="voice_record">سجّل ملاحظة صوتية</string>
+    <string name="voice_stop">إيقاف التسجيل</string>
+    <string name="voice_recording">جارٍ التسجيل… %1$s</string>
+    <string name="voice_play">تشغيل التسجيل الصوتي</string>
+    <string name="voice_pause">إيقاف مؤقت</string>
+    <string name="voice_delete">حذف التسجيل الصوتي</string>
+    <string name="voice_empty">لسه ما في تسجيلات صوتية</string>
+    <string name="voice_too_short">التسجيل ده قصير جدًا.</string>
+    <string name="voice_record_failed">ما قدرنا نبدأ التسجيل. اتأكد من إذن الميكروفون.</string>
+    <string name="voice_mic_needed">التطبيق بيحتاج الميكروفون عشان يسجّل ملاحظة صوتية. فعّله من الإعدادات › الأذونات › الميكروفون.</string>
+    <string name="voice_stt_unavailable">الإدخال الصوتي مش متاح على التلفون ده من غير إنترنت. اكتب بدلًا منه — تسجيلاتك بتفضل على تلفونك.</string>
+    <string name="voice_listen">بنستمع… اتكلم دلوقتي</string>
+    <string name="voice_name_mic">أدخل الاسم بالصوت</string>
+    <string name="voice_search_mic">بحث بالصوت</string>
+    <string name="voice_transcript_unavailable">لسه ما في نص للتسجيل ده.</string>
+
+    <!-- History, favorites, categories -->
+    <string name="history_title">السجل</string>
+    <string name="history_empty">لسه ما في سجل</string>
+    <string name="history_clear">مسح السجل</string>
+    <string name="history_clear_title">مسح السجل؟</string>
+    <string name="history_clear_body">كل سجل النشاط هيتمسح. ما بتتراجع.</string>
+    <string name="history_add">أُضيفت</string>
+    <string name="history_edit">عُدّلت</string>
+    <string name="history_move">نُقلت من «%1$s» إلى «%2$s»</string>
+    <string name="history_delete">حُذفت</string>
+    <string name="history_check">تم التأكد أنها لسه في مكانها</string>
+    <string name="history_restore">استُعيدت</string>
+    <string name="favorites_filter">المفضلة %1$d</string>
+    <string name="favorite_add">إضافة للمفضلة</string>
+    <string name="favorite_remove">إزالة من المفضلة</string>
+    <string name="category_title">التصنيف</string>
+    <string name="category_none">بدون تصنيف</string>
+    <string name="item_added_on">أُضيفت في %1$s</string>
+    <string name="item_updated_on">آخر تعديل %1$s</string>
+    <string name="place_history_title">تاريخ المكان</string>
+    <string name="widget_description">لقّي حاجتك من الشاشة الرئيسية</string>
+</resources>
