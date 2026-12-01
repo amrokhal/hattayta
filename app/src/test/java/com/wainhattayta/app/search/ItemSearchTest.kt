@@ -80,7 +80,7 @@ class ItemSearchTest {
 
     // --- Arabic search ------------------------------------------------------
 
-    private val charger = Item(id = 10, name = "شاحن الموبايل", place = "غرفة النوم، درج التسريحة", tags = "هاتف")
+    private val charger = Item(id = 10, name = "شاحن الموبايل", place = "غرفة النوم، درج التسريحة", tags = "هاتف", updatedAt = 1)
     // Newer than the charger: "موبايل" matches both names, so recency breaks the tie.
     private val phone = Item(id = 11, name = "هاتف سامسونج", place = "البيت، غرفة المعيشة", updatedAt = 100)
     private val houseKeys = Item(id = 12, name = "مفتاح البيت", place = "مدخل البيت، علاقة المفاتيح")

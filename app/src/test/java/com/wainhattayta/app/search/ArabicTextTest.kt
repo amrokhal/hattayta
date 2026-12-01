@@ -12,7 +12,9 @@ class ArabicTextTest {
     }
 
     @Test fun `strips diacritics and collapses spaces`() {
-        assertEquals("شاحن موبايل", ArabicText.normalize("شَاحِن  الموبايل"))
+        // normalize() strips diacritics and collapses spaces; it keeps the
+        // definite article (prefix-stripping is tokens()'s job, tested below).
+        assertEquals("شاحن الموبايل", ArabicText.normalize("شَاحِن  الموبايل"))
     }
 
     @Test fun `strips the definite article and clitics`() {
