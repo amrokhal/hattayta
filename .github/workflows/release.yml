@@ -32,9 +32,10 @@ jobs:
         with:
           fetch-depth: 0 # to check the tag is on main
 
-      # Files uploaded through the GitHub website lose their executable bit.
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+      # Files uploaded through the GitHub website lose their executable bit
+      # (check-permissions.sh is called later in this job).
+      - name: Make gradlew and scripts executable
+        run: chmod +x gradlew .github/scripts/*.sh
 
       - name: Read version from tag
         id: version

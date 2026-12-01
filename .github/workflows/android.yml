@@ -34,6 +34,11 @@ jobs:
         with:
           fetch-depth: 0 # the base commit is needed to compare against
 
+      # Files uploaded through the GitHub website lose their executable bit,
+      # so needs-build.sh arrives as 100644 and running it fails (exit 126).
+      - name: Make scripts executable
+        run: chmod +x .github/scripts/*.sh
+
       - name: Docs-only change?
         id: detect
         env:
@@ -71,9 +76,9 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # Files uploaded through the GitHub website lose their executable bit,
-      # so gradlew arrives as 100644 and ./gradlew would fail. Restore it.
-      - name: Make gradlew executable
-        run: chmod +x gradlew
+      # so gradlew and the .sh scripts arrive as 100644 and would fail. Restore it.
+      - name: Make gradlew and scripts executable
+        run: chmod +x gradlew .github/scripts/*.sh
 
       # gradle/gradle-daemon-jvm.properties asks for Java 25; installing it here
       # avoids Gradle downloading a JDK on every run.
